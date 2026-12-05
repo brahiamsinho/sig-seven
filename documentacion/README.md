@@ -32,4 +32,4 @@ Copiá la tabla de `capitulos/desarrollo.tex` y adaptá sus columnas, título y 
 
 ## Bibliografía
 
-Agregá fuentes verificadas a `bibliografia.bib` y citalas con `\cite{clave}`. Luego reemplazá el aviso de bibliografía pendiente en `informe.tex` por los dos comandos de bibliografía comentados. El estilo incluido es general: adaptalo si la institución exige una norma específica.
+Las referencias actuales están escritas en la sección de bibliografía de `informe.tex` y se citan por autor y fecha en el texto. Al agregar una fuente, verificá sus datos y URL, incorporala en orden alfabético y añadí la cita correspondiente. Revisá el formato con las indicaciones APA que exija la institución. El archivo `bibliografia.bib` no se utiliza actualmente.

@@ -1,12 +1,9 @@
 \chapter{Implementación}
 \section{Plataforma Tecnológica (Stack Tecnológico)}
-El código del proyecto utiliza Flutter para la interfaz móvil, Django y GeoDjango para la API, PostgreSQL con PostGIS para almacenar puntos, y Docker Compose para el entorno de desarrollo. La integración con Gemini está prevista, pero no se presenta aquí como terminada.
+El proyecto utiliza Flutter para el cliente móvil; Vue, TypeScript y MapLibre para el visor web; Django, Django REST Framework y GeoDjango para la API; PostgreSQL con PostGIS para los datos espaciales; y Docker Compose para el entorno. La búsqueda universitaria por fotografía utiliza reconocimiento de texto (OCR); es distinta del reconocimiento visual experimental de monumentos.
 \section{Implementación de la Base de Datos Geoespacial}
-El modelo y su migración están en \path{backend/poi/models.py} y \path{backend/poi/migrations/0001_initial.py}. La estructura se gestiona mediante migraciones de Django; no se incluye un script SQL inventado. La geometría utiliza un punto en SRID 4326 con longitud primero.
+Los modelos universitarios están en \path{backend/infraestructura/models.py} y su estructura se gestiona mediante migraciones. La API expone consultas de zonas, categorías, elementos, unidades, servicios y senderos, así como el cálculo de rutas. El catálogo patrimonial conserva sus propias consultas en \path{/api/poi/}.
 \subsection{Script de Creación de Tablas (SQL DDL)}
-\textbf{Pendiente:} añadir el SQL generado a partir de la migración del proyecto y verificarlo en el entorno correspondiente.
-
-\noindent\textbf{Consultas y API.}
-La API dispone de lista, detalle y consulta de cercanía en \texttt{/api/poi/}, \texttt{/api/poi/\{id\}/} y \texttt{/api/poi/nearby/}. En el código actual la consulta anota distancia y filtra por ella; no debe describirse como una implementación con \texttt{dwithin}. El radio por defecto es 150 metros.
+\textbf{Pendiente:} añadir el SQL generado desde las migraciones correspondientes y verificarlo en el entorno adecuado.
 \section{Pruebas}
-El repositorio incluye pruebas para el rumbo, la consulta cercana y el formato de respuesta, además de pruebas de lógica móvil. \textbf{Pendiente:} registrar fecha, entorno y resultados de una ejecución actual y añadir evidencia de pruebas de campo con dispositivos reales. No se afirma aquí que se haya validado la precisión en la calle.
+El repositorio incluye pruebas para el backend y los clientes móvil y web. El documento de aceptación W7 registra una validación técnica en emulador; señala que la precisión del apuntado con un teléfono físico está pendiente. La red de senderos importada tampoco está validada para navegación. \textbf{Pendiente:} incorporar al informe las evidencias verificables, el entorno y los resultados de las pruebas de campo.

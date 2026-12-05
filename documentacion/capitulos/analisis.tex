@@ -1,32 +1,34 @@
 \chapter{Análisis}
 \section{Análisis de Actores y Alcance}
 \subsection{Identificación y Descripción de Actores}
-El visitante consulta los puntos desde la aplicación. El administrador del equipo gestiona los registros mediante el panel administrativo. El equipo de relevamiento obtiene y verifica datos y coordenadas.
+Estudiantes, docentes y visitantes consultan infraestructura y servicios desde los clientes disponibles. El administrador autorizado gestiona los registros mediante el panel administrativo. El equipo de relevamiento obtiene y verifica datos, fuentes y coordenadas.
 \subsection{Diagrama de Casos de Uso}
 \begin{itemize}
-\item CU01: consultar puntos cercanos desde la ubicación actual.
-\item CU02: visualizar el mapa y orientar el dispositivo hacia un lugar.
-\item CU03: consultar la ficha descriptiva del punto seleccionado.
-\item CU04: administrar los puntos patrimoniales y sus atributos.
+\item CU01: consultar el mapa universitario y buscar infraestructura o servicios.
+\item CU02: visualizar la ficha y los atributos de un elemento.
+\item CU03: orientar el teléfono para identificar elementos próximos.
+\item CU04: solicitar un recorrido sobre los senderos disponibles.
+\item CU05: administrar y verificar los registros del catálogo.
 \end{itemize}
-\textbf{Pendiente:} incorporar los diagramas de casos de uso elaborados para este proyecto.
+\textbf{Pendiente:} incorporar los diagramas de casos de uso del proyecto.
 \section{Requerimientos Funcionales (RF)}
 \subsection{Requerimientos de seguridad y acceso}
 El acceso al panel administrativo debe estar restringido a usuarios autorizados; las credenciales no deben incorporarse al código de la aplicación móvil.
 \subsection{Requerimientos de monitoreo SIG}
 \begin{itemize}
-\item RF01: obtener la posición y la orientación disponibles en el teléfono.
-\item RF02: consultar puntos dentro de un radio y visualizar los resultados.
-\item RF03: seleccionar localmente un punto según su diferencia angular.
+\item RF01: obtener la posición y orientación disponibles en el teléfono.
+\item RF02: identificar candidatos próximos según la posición y el rumbo.
+\item RF03: solicitar recorridos sobre la red de senderos disponible.
 \end{itemize}
 \subsection{Requerimientos de gestión de datos y parámetros}
 \begin{itemize}
-\item RF05: permitir administrar los registros mediante el panel administrativo.
-\item RF06: generar una guía textual con información de la ficha; funcionalidad prevista, pendiente de implementación.
+\item RF04: administrar registros mediante el panel administrativo.
+\item RF05: conservar la procedencia y el estado de verificación de los datos.
 \end{itemize}
 \subsection{Requerimientos de visualización}
 \begin{itemize}
-\item RF04: mostrar nombre, categoría y atributos disponibles del punto.
+\item RF06: mostrar el mapa, sus capas y los atributos disponibles de cada elemento.
+\item RF07: buscar infraestructura y consultar su ficha; en el móvil, admitir búsqueda por fotografía.
 \end{itemize}
 \section{Requerimientos No Funcionales (RNF)}
-Los datos históricos deben verificarse; las credenciales deben mantenerse fuera de la aplicación móvil y del repositorio. El sistema debe indicar errores de ubicación o conexión. La precisión del reconocimiento y su desempeño real quedan sujetos a pruebas de campo.
+Los datos deben verificarse y atribuirse según su fuente; las credenciales deben mantenerse fuera de la aplicación móvil y del repositorio. El sistema debe comunicar errores de ubicación o conexión. La precisión física del apuntado y la calidad de la red de senderos requieren pruebas de campo.

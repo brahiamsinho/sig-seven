@@ -1,38 +1,44 @@
 \chapter{Definición del problema}
 \section{Antecedentes}
-Los sistemas de información geográfica permiten relacionar ubicaciones con atributos descriptivos. En este proyecto se plantea aplicar esa relación a lugares patrimoniales mediante dispositivos móviles. Los antecedentes históricos concretos de cada lugar deben incorporarse con fuentes verificadas.
+Los sistemas de información geográfica (SIG) permiten analizar y visualizar información vinculada a una ubicación (U.S. Geological Survey, s. f.). Al asociar una representación espacial con atributos descriptivos, un mapa puede servir para consultar y relacionar información sobre los lugares representados.
+
+En el ámbito universitario existen antecedentes de aplicación de SIG a mapas de campus. Por ejemplo, Batar (2021) presenta el desarrollo de un sistema cartográfico para el campus de la Universidad Süleyman Demirel. Se trata de un antecedente de aplicación, no de una evaluación del proyecto de la UAGRM.
+
+Para almacenar y consultar información espacial se utilizan bases de datos geográficas. PostGIS amplía PostgreSQL con tipos y operaciones para datos espaciales (PostGIS Project, s. f.). Por otra parte, OpenStreetMap reúne datos cartográficos elaborados por una comunidad de colaboradores; su uso exige atribución y el cumplimiento de las condiciones de su licencia (OpenStreetMap Foundation, s. f.).
+
+En este contexto, «Apunta y Descubre» aplica estas herramientas a la consulta de infraestructura y servicios de la UAGRM. El catálogo incorpora datos de OpenStreetMap cuya procedencia debe conservarse y cuya precisión requiere verificación. La existencia de estas fuentes y herramientas no demuestra por sí sola la cobertura del catálogo ni la precisión del sistema en campo.
 \section{Descripción del problema}
-Al recorrer la ciudad, una persona necesita identificar el lugar que tiene enfrente y acceder a información sobre él. El requisito académico plantea mostrar esa información apuntando el celular, en lugar de depender exclusivamente de una búsqueda manual en un listado.
+Estudiantes, docentes y visitantes necesitan localizar ambientes y servicios universitarios y comprender cómo desplazarse entre ellos. La información geográfica y sus atributos deben poder consultarse sin depender únicamente del conocimiento previo del campus.
 \section{Situación problemática}
-El proyecto debe vincular una posición y una dirección con puntos geográficos cercanos. La precisión del GPS, las perturbaciones de la brújula y la proximidad entre lugares pueden dificultar esa identificación; su efecto debe evaluarse en campo.
+La utilidad de un mapa depende de la cobertura y la calidad de sus registros. Los datos importados pueden estar incompletos o requerir verificación; además, el GPS, la brújula y una red de senderos sin validar pueden afectar el apuntado y las rutas.
 \section{Situación deseada}
-Se busca una aplicación que muestre el mapa, consulte lugares cercanos y presente la ficha del punto hacia el que se orienta el teléfono. Las coordenadas y los atributos deberán ser relevados y verificados por el equipo.
+Se busca presentar un mapa universitario con capas, búsqueda y fichas, además de opciones móviles para apuntar y calcular recorridos sobre senderos disponibles. El equipo debe revisar la procedencia y verificar los datos en campo antes de considerarlos definitivos.
 \section{Objetivos del proyecto}
 \subsection{Objetivo general}
-Desarrollar una aplicación móvil basada en información geográfica que muestre los atributos de un lugar patrimonial al apuntar hacia él en Santa Cruz de la Sierra.
+Desarrollar una aplicación móvil y un visor web basados en información geográfica para localizar y consultar infraestructura y servicios de la UAGRM, y facilitar recorridos sobre la red disponible.
 \subsection{Objetivos específicos}
 \begin{itemize}
-\item Relevar y verificar un conjunto propio de puntos patrimoniales y sus atributos.
-\item Almacenar los puntos y sus datos descriptivos en una base espacial.
-\item Consultar puntos próximos y visualizar sus ubicaciones en un mapa.
-\item Comparar la orientación del teléfono con el rumbo hacia cada punto y mostrar la ficha correspondiente.
-\item Evaluar el comportamiento mediante pruebas automatizadas y en campo.
+\item Reunir información geográfica de predios, infraestructura, servicios y senderos, registrando su procedencia y estado de verificación.
+\item Almacenar y consultar los datos mediante una base espacial y una API compartida.
+\item Visualizar capas y fichas, y permitir la búsqueda de infraestructura universitaria.
+\item Relacionar la orientación del teléfono con elementos cercanos y calcular rutas sobre senderos disponibles.
+\item Evaluar el sistema mediante pruebas automatizadas y validaciones físicas y de campo.
 \end{itemize}
 \section{Recursos a usar}
 \subsection{Software}
-Flutter para la aplicación; Django, Django REST Framework y GeoDjango para el servidor; PostgreSQL y PostGIS para datos espaciales; Docker Compose para el entorno; y Tectonic para este informe. OpenStreetMap proporciona el mapa base.
+Flutter para la aplicación móvil; Vue, TypeScript y MapLibre para el visor web; Django y GeoDjango para el servidor; PostgreSQL y PostGIS para datos espaciales; Docker Compose para el entorno; y Tectonic para este informe. OpenStreetMap aporta datos cartográficos que deben conservar su atribución.
 \subsection{Hardware}
 Equipo de desarrollo, conexión de red y dispositivo móvil con GPS y brújula. Las especificaciones concretas deben ser completadas por el equipo.
 \subsection{Humanos}
 Integrantes del equipo para relevamiento, desarrollo y pruebas; docente para orientación académica. Los nombres y responsabilidades están pendientes de confirmación.
 \subsection{Económicos}
-Considerar conectividad, energía, desplazamiento para relevamiento y posibles costos de servicios. Los importes no se han estimado.
+Considerar conectividad, energía y desplazamientos para relevamiento. Los importes no se han estimado.
 \section{Metodología de desarrollo}
 \subsection{Fase 1: Recopilación y preparación de datos}
-Identificar lugares, registrar coordenadas y fuentes, y verificar los atributos históricos antes de su incorporación.
+Reunir información de infraestructura, registrar sus fuentes y revisar en campo las ubicaciones y atributos pendientes.
 \subsection{Fase 2: Diseño de la base de datos}
-Definir los atributos descriptivos y la geometría de cada punto utilizando SRID 4326 y orden longitud, latitud.
+Definir zonas, elementos, servicios y senderos con sus atributos y procedencia. Las geometrías almacenadas utilizan SRID 4326 y orden longitud, latitud.
 \subsection{Fase 3: Desarrollo del sistema}
-Construir la API, la interfaz móvil y su integración con los sensores y el mapa.
+Construir la API compartida, el visor web y la aplicación móvil, incluyendo sus consultas y funciones geográficas.
 \subsection{Fase 4: Análisis espacial y validación}
-Evaluar la distancia, el rumbo y la selección angular; registrar resultados de pruebas reales antes de formular conclusiones definitivas.
+Evaluar las consultas, distancias, superficies, apuntado y rutas; registrar los resultados reales antes de formular conclusiones definitivas.
