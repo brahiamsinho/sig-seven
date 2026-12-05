@@ -20,6 +20,9 @@ from django.contrib import admin
 from django.urls import include, path
 
 from infraestructura.api.photo_search import PhotoSearchView
+from infraestructura.api.login import VisualLoginView
+from infraestructura.api.visual_photo import VisualPhotoView
+from recognition.integrations.uagrm_visual import analyze_visual_photo
 from ocr.integrations.tesseract import OcrUnavailable, extract_text
 
 urlpatterns = [
@@ -27,6 +30,9 @@ urlpatterns = [
     path('api/infraestructura/buscar-por-foto/',
          PhotoSearchView.as_view(extractor=extract_text, extractor_error=OcrUnavailable),
          name='buscar-por-foto'),
+    path('api/infraestructura/login/', VisualLoginView.as_view(), name='visual-login'),
+    path('api/infraestructura/reconocer-modulo/', VisualPhotoView.as_view(analyzer=analyze_visual_photo),
+         name='reconocer-modulo'),
     path('api/infraestructura/', include('infraestructura.api.urls')),
     path('api/', include('poi.api.urls')),
 ]

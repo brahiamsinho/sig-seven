@@ -29,6 +29,8 @@ class PhotoSearchScreen extends StatefulWidget {
 
 class _PhotoSearchScreenState extends State<PhotoSearchScreen> {
   late final PhotoSearchController _controller;
+  final GalleryPhotoSource _photoSource = GalleryPhotoSource();
+  bool _visualResult = false;
 
   @override
   void initState() {
@@ -36,11 +38,10 @@ class _PhotoSearchScreenState extends State<PhotoSearchScreen> {
     if (widget.controller case final injected?) {
       _controller = injected;
     } else {
-      final gallery = GalleryPhotoSource();
       _controller = PhotoSearchController(
-        pickPhoto: gallery.pick,
+        pickPhoto: _photoSource.pick,
         analyzePhoto: (widget.api ?? PhotoApi()).analyze,
-      )..select(recover: gallery.recover);
+      )..select(recover: _photoSource.recover);
     }
   }
 
@@ -48,6 +49,33 @@ class _PhotoSearchScreenState extends State<PhotoSearchScreen> {
   void dispose() {
     if (widget.controller == null) _controller.dispose();
     super.dispose();
+  }
+
+  Future<void> _analyzeVisual() async {
+    final consent = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Enviar fotografía para análisis'),
+        content: const Text(
+          'Tu fotografía se enviará para su análisis. ¿Deseas continuar? '
+          'El análisis lo realiza un tercero. También se enviarán imágenes de referencia del proyecto. '
+          'El resultado es experimental, puede equivocarse y genera costos.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Aceptar y analizar'),
+          ),
+        ],
+      ),
+    );
+    if (consent != true || !mounted) return;
+    setState(() => _visualResult = true);
+    await _controller.analyze(using: (widget.api ?? PhotoApi()).analyzeVisual);
   }
 
   @override
@@ -71,6 +99,13 @@ class _PhotoSearchScreenState extends State<PhotoSearchScreen> {
                   : 'Cambiar fotografía',
             ),
           ),
+          OutlinedButton.icon(
+            onPressed: _controller.picking
+                ? null
+                : () => _controller.select(recover: _photoSource.capture),
+            icon: const Icon(Icons.camera_alt_outlined),
+            label: const Text('Tomar fotografía'),
+          ),
           if (_controller.photo case final bytes?) ...[
             const SizedBox(height: 8),
             Image.memory(
@@ -87,7 +122,10 @@ class _PhotoSearchScreenState extends State<PhotoSearchScreen> {
             FilledButton(
               onPressed: _controller.analyzing || _controller.picking
                   ? null
-                  : _controller.analyze,
+                  : () {
+                      setState(() => _visualResult = false);
+                      _controller.analyze();
+                    },
               child: Text(
                 _controller.analyzing
                     ? 'Analizando fotografía…'
@@ -95,6 +133,12 @@ class _PhotoSearchScreenState extends State<PhotoSearchScreen> {
                     ? 'Reintentar'
                     : 'Analizar fotografía',
               ),
+            ),
+            OutlinedButton(
+              onPressed: _controller.analyzing || _controller.picking
+                  ? null
+                  : _analyzeVisual,
+              child: const Text('Identificar módulo (experimental)'),
             ),
           ],
           if (_controller.analyzing)
@@ -122,7 +166,7 @@ class _PhotoSearchScreenState extends State<PhotoSearchScreen> {
                 'No fue posible identificar el lugar.',
               PhotoStatus.unlocated => 'Coincidencia sin ubicación registrada',
             }, style: Theme.of(context).textTheme.titleMedium),
-            if (result.status == PhotoStatus.insufficient)
+            if (result.status == PhotoStatus.insufficient && !_visualResult)
               const Text(
                 'Prueba con otra foto en la que se lea el nombre o número del módulo.',
               ),

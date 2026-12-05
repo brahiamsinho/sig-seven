@@ -35,13 +35,16 @@ Ver [demostración, curaduría y matriz académica](docs/design/UAGRM8_OPERACION
 ```bash
 cp .env.example .env        # completar valores; si el puerto 5432 está ocupado, definir POSTGRES_HOST_PORT (p. ej. 5433)
 docker compose up -d --build
-docker compose exec web python manage.py migrate
 docker compose exec web python manage.py load_seed
 docker compose exec web python manage.py createsuperuser
 ```
 
 - Admin: http://localhost:8000/admin/
 - API: http://localhost:8000/api/poi/
+
+Al iniciar el servicio `web`, Django aplica las migraciones pendientes antes de arrancar el servidor. Si una migración falla, el servidor no se inicia; revisar los registros con `docker compose logs web`. Las migraciones afectan a la base configurada, por lo que se recomienda contar con una copia de seguridad antes de actualizar una base con datos importantes.
+
+Una migración anterior puede haberse aplicado aunque una posterior falle. Como el servicio tiene reinicio automático, detenerlo con `docker compose stop web` mientras se investiga el error. Si la migración del catálogo informa que existen registros `verified=True`, preservar esos datos y revisar su método, fecha y evidencia antes de decidir cómo continuar; no cambiar los indicadores para forzar el arranque.
 
 | Endpoint | Descripción |
 |---|---|
@@ -144,6 +147,8 @@ Demostración técnica en el emulador Android (sensores virtuales; no sustituye 
 ## Web
 
 Visor SIG por predio (Vue 3 + MapLibre GL JS). Usa el backend Django en marcha: Vite reenvía `/api` y `/admin` a `http://127.0.0.1:8000`, así que el navegador llama al mismo origen y no hace falta CORS.
+
+Para ejecutarlo con Docker, usa `docker compose up -d --build frontend` y abre `http://127.0.0.1:5173`. El visor queda accesible solo desde esta computadora y reenvía las solicitudes al servicio `web`. Los cambios del frontend requieren reconstruir su imagen. Si el backend usa un archivo Compose adicional, inclúyelo también al arrancar para conservar su configuración; de lo contrario Compose puede recrearlo.
 
 ```bash
 cd web

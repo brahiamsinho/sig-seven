@@ -22,7 +22,8 @@ services:
     build: ./backend
     container_name: sig_web
     restart: unless-stopped
-    command: python manage.py runserver 0.0.0.0:8000
+    command: >-
+      sh -c "python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:8000"
     env_file: .env
     environment:
       POSTGRES_HOST: db
@@ -33,6 +34,16 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  # Visor web de desarrollo; el backend sigue siendo el servicio web de Django.
+  frontend:
+    build: ./web
+    environment:
+      SIG_BACKEND_ORIGIN: http://web:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - web
 
   # Motor visual experimental (Fase 2.A). Solo se ejecuta a pedido: docker compose run --rm vision ...
   vision:
