@@ -1,0 +1,206 @@
+% Generado a partir de los modelos de Django.
+\subsubsection*{SEDE}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}CODIGO & \hspace{0pt}NOMBRE \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{ZONA}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}ID\_\allowbreak{}ORIGEN & \hspace{0pt}VERSION\_\allowbreak{}ORIGEN & \hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}ESTADO\_\allowbreak{}VERIFICACION & \hspace{0pt}OBSERVACIONES \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{\itshape FK}} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\hspace{0pt}CODIGO & \hspace{0pt}NOMBRE & \hspace{0pt}ESTADO\_\allowbreak{}COBERTURA & \hspace{0pt}GEOMETRIA & \textbf{FUENTE\_\allowbreak{}DATOS\_\allowbreak{}ID} & \textbf{SEDE\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{SENDERO}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}ID\_\allowbreak{}ORIGEN & \hspace{0pt}VERSION\_\allowbreak{}ORIGEN & \hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}ESTADO\_\allowbreak{}VERIFICACION & \hspace{0pt}OBSERVACIONES \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\hspace{0pt}TIPO & \hspace{0pt}CLASE\_\allowbreak{}OSM & \hspace{0pt}SUPERFICIE & \hspace{0pt}NOMBRE & \hspace{0pt}GEOMETRIA & \textbf{FUENTE\_\allowbreak{}DATOS\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\textbf{ZONA\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{FUENTE\_\allowbreak{}DATOS}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}CODIGO & \hspace{0pt}NOMBRE & \hspace{0pt}LICENCIA & \hspace{0pt}ATRIBUCION & \hspace{0pt}URL \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\hspace{0pt}ESTADO\_\allowbreak{}REUTILIZACION & \hspace{0pt}OBSERVACIONES \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{CATEGORIA}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\textbf{id} & \hspace{0pt}CODIGO & \hspace{0pt}NOMBRE & \hspace{0pt}TIPO\_\allowbreak{}GEOMETRIA & \textbf{CATEGORIA\_\allowbreak{}PADRE\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{ELEMENTO\_\allowbreak{}ESPACIAL}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}ID\_\allowbreak{}ORIGEN & \hspace{0pt}VERSION\_\allowbreak{}ORIGEN & \hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}ESTADO\_\allowbreak{}VERIFICACION & \hspace{0pt}OBSERVACIONES \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{\itshape FK}} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\hspace{0pt}CODIGO & \hspace{0pt}NOMBRE & \hspace{0pt}PISO & \hspace{0pt}GEOMETRIA & \textbf{FUENTE\_\allowbreak{}DATOS\_\allowbreak{}ID} & \textbf{ZONA\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{\itshape FK}} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\textbf{CATEGORIA\_\allowbreak{}ID} & \textbf{ELEMENTO\_\allowbreak{}PADRE\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{UBICACION\_\allowbreak{}UNIDAD}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{\itshape FK}} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\textbf{id} & \hspace{0pt}FUNCION & \hspace{0pt}REFERENCIA & \textbf{UNIDAD\_\allowbreak{}ID} & \textbf{ELEMENTO\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{UNIDAD\_\allowbreak{}ORGANIZACIONAL}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}ID\_\allowbreak{}ORIGEN & \hspace{0pt}VERSION\_\allowbreak{}ORIGEN & \hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}ESTADO\_\allowbreak{}VERIFICACION & \hspace{0pt}OBSERVACIONES \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{\itshape FK}} & \multicolumn{1}{c}{\textbf{\itshape FK}} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\hspace{0pt}CODIGO & \hspace{0pt}NOMBRE & \hspace{0pt}TIPO & \textbf{FUENTE\_\allowbreak{}DATOS\_\allowbreak{}ID} & \textbf{UNIDAD\_\allowbreak{}PADRE\_\allowbreak{}ID} & \textbf{SEDE\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{ELEMENTO\_\allowbreak{}SERVICIO}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{\itshape FK}} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\textbf{id} & \hspace{0pt}HORARIO & \hspace{0pt}OBSERVACIONES & \textbf{ELEMENTO\_\allowbreak{}ID} & \textbf{CATEGORIA\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{POI}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}NOMBRE & \hspace{0pt}CATEGORIA & \hspace{0pt}ANIO & \hspace{0pt}DESCRIPCION & \hspace{0pt}IMAGEN\_\allowbreak{}PRESENTACION \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\hspace{0pt}UBICACION & \hspace{0pt}FUENTE\_\allowbreak{}UBICACION & \hspace{0pt}ESTADO\_\allowbreak{}UBICACION & \hspace{0pt}METODO\_\allowbreak{}VERIFICACION\_\allowbreak{}UBICACION & \hspace{0pt}PRECISION\_\allowbreak{}UBICACION\_\allowbreak{}M & \hspace{0pt}FECHA\_\allowbreak{}VERIFICACION\_\allowbreak{}UBICACION \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\hspace{0pt}EVIDENCIA\_\allowbreak{}UBICACION & \hspace{0pt}ESTADO\_\allowbreak{}PATRIMONIAL & \hspace{0pt}REFERENCIA\_\allowbreak{}PATRIMONIAL & \hspace{0pt}HISTORIA\_\allowbreak{}IA & \hspace{0pt}FECHA\_\allowbreak{}CREACION & \hspace{0pt}FECHA\_\allowbreak{}ACTUALIZACION \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{POI\_\allowbreak{}FUENTE}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}FUENTE & \hspace{0pt}ID\_\allowbreak{}EXTERNO & \hspace{0pt}METODO\_\allowbreak{}ASOCIACION & \hspace{0pt}ESTADO\_\allowbreak{}ASOCIACION & \hspace{0pt}URL\_\allowbreak{}ORIGEN \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\hspace{0pt}REVISION\_\allowbreak{}ORIGEN & \hspace{0pt}FECHA\_\allowbreak{}CONSULTA & \hspace{0pt}DATOS\_\allowbreak{}ORIGEN & \hspace{0pt}LICENCIA\_\allowbreak{}DATOS & \textbf{POI\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip
+
+\subsubsection*{POI\_\allowbreak{}IMAGEN}
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{PK}} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\textbf{id} & \hspace{0pt}FINALIDAD & \hspace{0pt}ORIGEN & \hspace{0pt}COMMONS\_\allowbreak{}PAGEID & \hspace{0pt}TITULO\_\allowbreak{}ORIGEN & \hspace{0pt}URL\_\allowbreak{}ORIGEN \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\hspace{0pt}URL\_\allowbreak{}ARCHIVO & \hspace{0pt}AUTOR & \hspace{0pt}CARGADOR & \hspace{0pt}ATRIBUCION & \hspace{0pt}LICENCIA & \hspace{0pt}URL\_\allowbreak{}LICENCIA \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}UBICACION\_\allowbreak{}CAPTURA & \hspace{0pt}ANCHO\_\allowbreak{}PX & \hspace{0pt}ALTO\_\allowbreak{}PX & \hspace{0pt}HASH\_\allowbreak{}SHA1\_\allowbreak{}ORIGEN & \hspace{0pt}HASH\_\allowbreak{}SHA256 \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+\hline
+\hspace{0pt}HASH\_\allowbreak{}PERCEPTUAL & \hspace{0pt}ARCHIVO & \hspace{0pt}ESTADO\_\allowbreak{}CURACION & \hspace{0pt}MOTIVO\_\allowbreak{}RECHAZO & \hspace{0pt}NOTAS\_\allowbreak{}CURACION & \hspace{0pt}FECHA\_\allowbreak{}CREACION \\
+\hline
+\end{tabular}}\par\smallskip
+\noindent{\scriptsize\setstretch{1}\setlength{\tabcolsep}{0.2pt}%
+\begin{tabular}{|>{\centering\arraybackslash}m{\dimexpr(\linewidth-\sangria)/6-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\multicolumn{1}{c}{\textbf{\itshape FK}} \\
+\hline
+\textbf{POI\_\allowbreak{}ID} \\
+\hline
+\end{tabular}}\par\smallskip

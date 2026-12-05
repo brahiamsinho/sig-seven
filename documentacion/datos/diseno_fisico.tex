@@ -1,0 +1,251 @@
+% Generado a partir de los modelos de Django.
+\subsubsection*{SEDE}
+Sede universitaria que agrupa predios.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}CODIGO & \hspace{0pt}VARCHAR & UQ & No & 20 & Código único. \\ \hline
+\hspace{0pt}NOMBRE & \hspace{0pt}VARCHAR & --- & No & 200 & Nombre visible. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{ZONA}
+Predio seleccionable de una sede.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}ID\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 100 & Identificador en la fuente. \\ \hline
+\hspace{0pt}VERSION\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 60 & Versión del registro en la fuente. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}TIMESTAMPTZ & --- & Sí & 8 bytes & Fecha de captura del dato. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}VERIFICACION & \hspace{0pt}VARCHAR & --- & No & 20 & Importado, verificado o rechazado. \\ \hline
+\hspace{0pt}OBSERVACIONES & \hspace{0pt}TEXT & --- & No & Variable & Notas y evidencia de verificación. \\ \hline
+\hspace{0pt}CODIGO & \hspace{0pt}VARCHAR & UQ & No & 20 & Código único. \\ \hline
+\hspace{0pt}NOMBRE & \hspace{0pt}VARCHAR & --- & No & 200 & Nombre visible. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}COBERTURA & \hspace{0pt}VARCHAR & --- & No & 20 & Avance del levantamiento del predio. \\ \hline
+\hspace{0pt}GEOMETRIA & \hspace{0pt}GEOMETRY MultiPolygon & --- & No & Variable & Polígono del predio (WGS84). \\ \hline
+\hspace{0pt}FUENTE\_\allowbreak{}DATOS\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Fuente de la que proviene el registro. \\ \hline
+\hspace{0pt}SEDE\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Sede a la que pertenece. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{SENDERO}
+Tramo de la red de circulación.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}ID\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 100 & Identificador en la fuente. \\ \hline
+\hspace{0pt}VERSION\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 60 & Versión del registro en la fuente. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}TIMESTAMPTZ & --- & Sí & 8 bytes & Fecha de captura del dato. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}VERIFICACION & \hspace{0pt}VARCHAR & --- & No & 20 & Importado, verificado o rechazado. \\ \hline
+\hspace{0pt}OBSERVACIONES & \hspace{0pt}TEXT & --- & No & Variable & Notas y evidencia de verificación. \\ \hline
+\hspace{0pt}TIPO & \hspace{0pt}VARCHAR & --- & No & 20 & Peatonal o vehicular interno. \\ \hline
+\hspace{0pt}CLASE\_\allowbreak{}OSM & \hspace{0pt}VARCHAR & --- & No & 30 & Clase de vía en OpenStreetMap. \\ \hline
+\hspace{0pt}SUPERFICIE & \hspace{0pt}VARCHAR & --- & No & 30 & Tipo de superficie informado. \\ \hline
+\hspace{0pt}NOMBRE & \hspace{0pt}VARCHAR & --- & No & 200 & Nombre visible. \\ \hline
+\hspace{0pt}GEOMETRIA & \hspace{0pt}GEOMETRY LineString & --- & No & Variable & Línea del tramo (WGS84). \\ \hline
+\hspace{0pt}FUENTE\_\allowbreak{}DATOS\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Fuente de la que proviene el registro. \\ \hline
+\hspace{0pt}ZONA\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Predio al que pertenece. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{FUENTE\_\allowbreak{}DATOS}
+Proveedor de datos y su licencia.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}CODIGO & \hspace{0pt}VARCHAR & UQ & No & 40 & Código único. \\ \hline
+\hspace{0pt}NOMBRE & \hspace{0pt}VARCHAR & --- & No & 200 & Nombre visible. \\ \hline
+\hspace{0pt}LICENCIA & \hspace{0pt}VARCHAR & --- & No & 100 & Licencia de los datos. \\ \hline
+\hspace{0pt}ATRIBUCION & \hspace{0pt}VARCHAR & --- & No & 300 & Texto de atribución exigido. \\ \hline
+\hspace{0pt}URL & \hspace{0pt}VARCHAR & --- & No & 300 & Dirección web de la fuente. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}REUTILIZACION & \hspace{0pt}VARCHAR & --- & No & 20 & Reutilización autorizada o bloqueada. \\ \hline
+\hspace{0pt}OBSERVACIONES & \hspace{0pt}TEXT & --- & No & Variable & Notas sobre la fuente. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{CATEGORIA}
+Clasificación jerárquica de elementos y servicios.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}CODIGO & \hspace{0pt}VARCHAR & UQ & No & 40 & Código único. \\ \hline
+\hspace{0pt}NOMBRE & \hspace{0pt}VARCHAR & --- & No & 100 & Nombre visible. \\ \hline
+\hspace{0pt}TIPO\_\allowbreak{}GEOMETRIA & \hspace{0pt}VARCHAR & --- & No & 10 & Geometría esperada: punto o polígono. \\ \hline
+\hspace{0pt}CATEGORIA\_\allowbreak{}PADRE\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & Sí & 8 bytes & Categoría superior. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{ELEMENTO\_\allowbreak{}ESPACIAL}
+Edificio, acceso u otro elemento del predio.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}ID\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 100 & Identificador en la fuente. \\ \hline
+\hspace{0pt}VERSION\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 60 & Versión del registro en la fuente. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}TIMESTAMPTZ & --- & Sí & 8 bytes & Fecha de captura del dato. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}VERIFICACION & \hspace{0pt}VARCHAR & --- & No & 20 & Importado, verificado o rechazado. \\ \hline
+\hspace{0pt}OBSERVACIONES & \hspace{0pt}TEXT & --- & No & Variable & Notas y evidencia de verificación. \\ \hline
+\hspace{0pt}CODIGO & \hspace{0pt}VARCHAR & UQ & No & 40 & Código único. \\ \hline
+\hspace{0pt}NOMBRE & \hspace{0pt}VARCHAR & --- & No & 200 & Nombre visible. \\ \hline
+\hspace{0pt}PISO & \hspace{0pt}VARCHAR & --- & No & 20 & Piso donde se encuentra. \\ \hline
+\hspace{0pt}GEOMETRIA & \hspace{0pt}GEOMETRY Geometry & --- & Sí & Variable & Punto o polígono; nulo si no está ubicado. \\ \hline
+\hspace{0pt}FUENTE\_\allowbreak{}DATOS\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Fuente de la que proviene el registro. \\ \hline
+\hspace{0pt}ZONA\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Predio al que pertenece. \\ \hline
+\hspace{0pt}CATEGORIA\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Categoría asignada. \\ \hline
+\hspace{0pt}ELEMENTO\_\allowbreak{}PADRE\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & Sí & 8 bytes & Elemento que lo contiene. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{UBICACION\_\allowbreak{}UNIDAD}
+Ubicación de una unidad en un elemento.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}FUNCION & \hspace{0pt}VARCHAR & --- & No & 20 & Función que cumple la ubicación. \\ \hline
+\hspace{0pt}REFERENCIA & \hspace{0pt}VARCHAR & --- & No & 200 & Indicación para encontrarla. \\ \hline
+\hspace{0pt}UNIDAD\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Unidad ubicada. \\ \hline
+\hspace{0pt}ELEMENTO\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Elemento espacial relacionado. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{UNIDAD\_\allowbreak{}ORGANIZACIONAL}
+Unidad de la estructura universitaria.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}ID\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 100 & Identificador en la fuente. \\ \hline
+\hspace{0pt}VERSION\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 60 & Versión del registro en la fuente. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}TIMESTAMPTZ & --- & Sí & 8 bytes & Fecha de captura del dato. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}VERIFICACION & \hspace{0pt}VARCHAR & --- & No & 20 & Importado, verificado o rechazado. \\ \hline
+\hspace{0pt}OBSERVACIONES & \hspace{0pt}TEXT & --- & No & Variable & Notas y evidencia de verificación. \\ \hline
+\hspace{0pt}CODIGO & \hspace{0pt}VARCHAR & UQ & No & 40 & Código único. \\ \hline
+\hspace{0pt}NOMBRE & \hspace{0pt}VARCHAR & --- & No & 250 & Nombre visible. \\ \hline
+\hspace{0pt}TIPO & \hspace{0pt}VARCHAR & --- & No & 20 & Tipo de unidad (facultad, carrera, etc.). \\ \hline
+\hspace{0pt}FUENTE\_\allowbreak{}DATOS\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Fuente de la que proviene el registro. \\ \hline
+\hspace{0pt}UNIDAD\_\allowbreak{}PADRE\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & Sí & 8 bytes & Unidad de la que depende. \\ \hline
+\hspace{0pt}SEDE\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & Sí & 8 bytes & Sede a la que pertenece. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{ELEMENTO\_\allowbreak{}SERVICIO}
+Servicio ofrecido dentro de un elemento.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}HORARIO & \hspace{0pt}VARCHAR & --- & No & 200 & Horario de atención. \\ \hline
+\hspace{0pt}OBSERVACIONES & \hspace{0pt}TEXT & --- & No & Variable & Notas sobre el servicio. \\ \hline
+\hspace{0pt}ELEMENTO\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Elemento espacial relacionado. \\ \hline
+\hspace{0pt}CATEGORIA\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Categoría asignada. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{POI}
+Lugar del catálogo patrimonial.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}NOMBRE & \hspace{0pt}VARCHAR & --- & No & 200 & Nombre visible. \\ \hline
+\hspace{0pt}CATEGORIA & \hspace{0pt}VARCHAR & --- & No & 30 & Categoría del lugar. \\ \hline
+\hspace{0pt}ANIO & \hspace{0pt}INTEGER & --- & Sí & 4 bytes & Año asociado al lugar. \\ \hline
+\hspace{0pt}DESCRIPCION & \hspace{0pt}TEXT & --- & No & Variable & Descripción del lugar. \\ \hline
+\hspace{0pt}IMAGEN\_\allowbreak{}PRESENTACION & \hspace{0pt}VARCHAR & --- & Sí & 100 & Ruta de la foto de presentación. \\ \hline
+\hspace{0pt}UBICACION & \hspace{0pt}GEOMETRY Point & --- & No & Variable & Coordenada representativa (WGS84). \\ \hline
+\hspace{0pt}FUENTE\_\allowbreak{}UBICACION & \hspace{0pt}VARCHAR & --- & No & 20 & Origen de la coordenada. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}UBICACION & \hspace{0pt}VARCHAR & --- & No & 20 & Provisional, verificada o rechazada. \\ \hline
+\hspace{0pt}METODO\_\allowbreak{}VERIFICACION\_\allowbreak{}UBICACION & \hspace{0pt}VARCHAR & --- & No & 30 & Método usado para verificar. \\ \hline
+\hspace{0pt}PRECISION\_\allowbreak{}UBICACION\_\allowbreak{}M & \hspace{0pt}NUMERIC & --- & Sí & 6,1 & Precisión del dispositivo en metros. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}VERIFICACION\_\allowbreak{}UBICACION & \hspace{0pt}TIMESTAMPTZ & --- & Sí & 8 bytes & Fecha de la verificación. \\ \hline
+\hspace{0pt}EVIDENCIA\_\allowbreak{}UBICACION & \hspace{0pt}TEXT & --- & No & Variable & Evidencia de la verificación. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}PATRIMONIAL & \hspace{0pt}VARCHAR & --- & No & 20 & Estado de la condición patrimonial. \\ \hline
+\hspace{0pt}REFERENCIA\_\allowbreak{}PATRIMONIAL & \hspace{0pt}TEXT & --- & No & Variable & Norma o documento que la respalda. \\ \hline
+\hspace{0pt}HISTORIA\_\allowbreak{}IA & \hspace{0pt}TEXT & --- & No & Variable & Texto almacenado generado por IA. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}CREACION & \hspace{0pt}TIMESTAMPTZ & --- & No & 8 bytes & Fecha de creación. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}ACTUALIZACION & \hspace{0pt}TIMESTAMPTZ & --- & No & 8 bytes & Fecha de la última modificación. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{POI\_\allowbreak{}FUENTE}
+Procedencia externa de un lugar patrimonial.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}FUENTE & \hspace{0pt}VARCHAR & --- & No & 20 & Proveedor consultado. \\ \hline
+\hspace{0pt}ID\_\allowbreak{}EXTERNO & \hspace{0pt}VARCHAR & --- & No & 100 & Identificador en el proveedor. \\ \hline
+\hspace{0pt}METODO\_\allowbreak{}ASOCIACION & \hspace{0pt}VARCHAR & --- & No & 30 & Forma en que se asoció. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}ASOCIACION & \hspace{0pt}VARCHAR & --- & No & 20 & Confirmada, pendiente o rechazada. \\ \hline
+\hspace{0pt}URL\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 500 & Dirección del registro de origen. \\ \hline
+\hspace{0pt}REVISION\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 40 & Revisión consultada. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}CONSULTA & \hspace{0pt}TIMESTAMPTZ & --- & No & 8 bytes & Fecha de la consulta. \\ \hline
+\hspace{0pt}DATOS\_\allowbreak{}ORIGEN & \hspace{0pt}JSONB & --- & No & Variable & Copia normalizada de lo leído. \\ \hline
+\hspace{0pt}LICENCIA\_\allowbreak{}DATOS & \hspace{0pt}VARCHAR & --- & No & 40 & Licencia de los datos. \\ \hline
+\hspace{0pt}POI\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & No & 8 bytes & Lugar patrimonial relacionado. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{POI\_\allowbreak{}IMAGEN}
+Fotografía asociada al catálogo patrimonial.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.08\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}
+\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Llave} & \textbf{Nulo} & \textbf{Tamaño} & \textbf{Descripción} \\ \hline
+\endhead
+\hspace{0pt}id & \hspace{0pt}BIGINT & PK & No & 8 bytes & Identificador único del registro. \\ \hline
+\hspace{0pt}FINALIDAD & \hspace{0pt}VARCHAR & --- & No & 20 & Referencia, evaluación o fuera de catálogo. \\ \hline
+\hspace{0pt}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 20 & Wikimedia Commons o foto de campo. \\ \hline
+\hspace{0pt}COMMONS\_\allowbreak{}PAGEID & \hspace{0pt}BIGINT & --- & Sí & 8 bytes & Identificador de página en Commons. \\ \hline
+\hspace{0pt}TITULO\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 300 & Título en la fuente. \\ \hline
+\hspace{0pt}URL\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 500 & Página de la fotografía. \\ \hline
+\hspace{0pt}URL\_\allowbreak{}ARCHIVO & \hspace{0pt}VARCHAR & --- & No & 500 & Dirección del archivo. \\ \hline
+\hspace{0pt}AUTOR & \hspace{0pt}VARCHAR & --- & No & 300 & Autor de la fotografía. \\ \hline
+\hspace{0pt}CARGADOR & \hspace{0pt}VARCHAR & --- & No & 200 & Usuario que la publicó. \\ \hline
+\hspace{0pt}ATRIBUCION & \hspace{0pt}TEXT & --- & No & Variable & Texto de atribución. \\ \hline
+\hspace{0pt}LICENCIA & \hspace{0pt}VARCHAR & --- & No & 40 & Licencia de la fotografía. \\ \hline
+\hspace{0pt}URL\_\allowbreak{}LICENCIA & \hspace{0pt}VARCHAR & --- & No & 300 & Dirección de la licencia. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}CAPTURA & \hspace{0pt}TIMESTAMPTZ & --- & Sí & 8 bytes & Fecha en que se tomó. \\ \hline
+\hspace{0pt}UBICACION\_\allowbreak{}CAPTURA & \hspace{0pt}GEOMETRY Point & --- & Sí & Variable & Posición de la cámara (WGS84). \\ \hline
+\hspace{0pt}ANCHO\_\allowbreak{}PX & \hspace{0pt}INTEGER & --- & Sí & 4 bytes & Ancho en píxeles. \\ \hline
+\hspace{0pt}ALTO\_\allowbreak{}PX & \hspace{0pt}INTEGER & --- & Sí & 4 bytes & Alto en píxeles. \\ \hline
+\hspace{0pt}HASH\_\allowbreak{}SHA1\_\allowbreak{}ORIGEN & \hspace{0pt}VARCHAR & --- & No & 40 & Huella SHA-1 informada por la fuente. \\ \hline
+\hspace{0pt}HASH\_\allowbreak{}SHA256 & \hspace{0pt}VARCHAR & --- & Sí & 64 & Huella SHA-256 del archivo. \\ \hline
+\hspace{0pt}HASH\_\allowbreak{}PERCEPTUAL & \hspace{0pt}VARCHAR & --- & No & 16 & Huella para detectar duplicados. \\ \hline
+\hspace{0pt}ARCHIVO & \hspace{0pt}VARCHAR & --- & No & 100 & Ruta del archivo descargado. \\ \hline
+\hspace{0pt}ESTADO\_\allowbreak{}CURACION & \hspace{0pt}VARCHAR & --- & No & 20 & Pendiente, aprobada o rechazada. \\ \hline
+\hspace{0pt}MOTIVO\_\allowbreak{}RECHAZO & \hspace{0pt}VARCHAR & --- & No & 30 & Causa del rechazo. \\ \hline
+\hspace{0pt}NOTAS\_\allowbreak{}CURACION & \hspace{0pt}TEXT & --- & No & Variable & Notas de la revisión. \\ \hline
+\hspace{0pt}FECHA\_\allowbreak{}CREACION & \hspace{0pt}TIMESTAMPTZ & --- & No & 8 bytes & Fecha de registro. \\ \hline
+\hspace{0pt}POI\_\allowbreak{}ID & \hspace{0pt}BIGINT & FK & Sí & 8 bytes & Lugar patrimonial relacionado. \\ \hline
+\end{longtable}
+\endgroup

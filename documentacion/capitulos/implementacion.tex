@@ -4,6 +4,26 @@ El proyecto utiliza Flutter para el cliente móvil; Vue, TypeScript y MapLibre p
 \section{Implementación de la Base de Datos Geoespacial}
 Los modelos universitarios están en \path{backend/infraestructura/models.py} y su estructura se gestiona mediante migraciones. La API expone consultas de zonas, categorías, elementos, unidades, servicios y senderos, así como el cálculo de rutas. El catálogo patrimonial conserva sus propias consultas en \path{/api/poi/}.
 \subsection{Script de Creación de Tablas (SQL DDL)}
-\textbf{Pendiente:} añadir el SQL generado desde las migraciones correspondientes y verificarlo en el entorno adecuado.
+El script se obtuvo con \texttt{sqlmigrate} a partir de las migraciones, en el orden en que se muestra, y requiere la extensión PostGIS. La migración de datos escrita en Python de \texttt{poi} no tiene equivalente SQL. Las tablas internas de Django no se incluyen.
+\subsubsection*{Catálogo patrimonial: creación inicial}
+\VerbatimInput[breaklines,breakanywhere,fontsize=\scriptsize,baselinestretch=1]{sql/poi_0001.sql}
+\subsubsection*{Catálogo patrimonial: evolución}
+\VerbatimInput[breaklines,breakanywhere,fontsize=\scriptsize,baselinestretch=1]{sql/poi_0002.sql}
+\subsubsection*{Infraestructura universitaria}
+\VerbatimInput[breaklines,breakanywhere,fontsize=\scriptsize,baselinestretch=1]{sql/infraestructura_0001.sql}
 \section{Pruebas}
-El repositorio incluye pruebas para el backend y los clientes móvil y web. El documento de aceptación W7 registra una validación técnica en emulador; señala que la precisión del apuntado con un teléfono físico está pendiente. La red de senderos importada tampoco está validada para navegación. \textbf{Pendiente:} incorporar al informe las evidencias verificables, el entorno y los resultados de las pruebas de campo.
+Las pruebas automatizadas se ejecutaron el 5 de diciembre de 2026 en el equipo de desarrollo.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.34\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.165\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.165\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.165\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.165\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}\textbf{Componente y herramienta} & \textbf{Total} & \textbf{Aprobadas} & \textbf{Con fallo} & \textbf{Omitidas} \\ \hline
+\endhead
+Backend (Django, Python 3.12.16) & 199 & 195 & 3 & 1 \\ \hline
+Visor web (Vitest) & 189 & 180 & 0 & 9 \\ \hline
+Aplicación móvil (Flutter 3.47.5) & 205 & 203 & 0 & 2 \\ \hline
+\end{longtable}
+\endgroup
+El chequeo de tipos del visor web (\texttt{vue-tsc}) terminó sin errores y \texttt{flutter analyze} no informó problemas. Para las pruebas móviles, la resolución de dependencias de esta versión de Flutter ajustó cuatro paquetes respecto del archivo de bloqueo versionado.
+
+Las tres pruebas del backend que no pasaron (un fallo y dos errores) pertenecen a la búsqueda por fotografía con el motor real. El contenedor utilizado no tenía instalado Tesseract, aunque el \texttt{Dockerfile} actual lo incluye; falta reconstruir la imagen y repetirlas.
+
+El documento de aceptación W7 registra una validación técnica en emulador. La precisión del apuntado con un teléfono físico está pendiente y la red de senderos importada no está validada para navegación. \textbf{Pendiente:} incorporar los resultados de las pruebas de campo.

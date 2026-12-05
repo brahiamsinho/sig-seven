@@ -1,0 +1,94 @@
+\subsubsection*{CU01: Consultar el mapa y buscar}
+Permite consultar el mapa universitario y buscar infraestructura o servicios; la búsqueda por fotografía lo extiende en el móvil.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth,height=0.28\textheight,keepaspectratio]{diagramas/01-casos-de-uso/cu01.png}
+\caption{Caso de uso CU01: Consultar el mapa y buscar}
+\label{fig:cu01}
+\end{figure}
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.73\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline
+\textbf{Actor} & Usuario (estudiante, docente o visitante). \\ \hline
+\textbf{Precondiciones} & El servidor está disponible desde el cliente. \\ \hline
+\textbf{Flujo principal} & 1. El usuario abre el mapa. 2. El cliente solicita predios, categorías y catálogo. 3. El usuario elige un predio. 4. El cliente muestra elementos y senderos. 5. El usuario busca o filtra y selecciona un resultado. \\ \hline
+\textbf{Alternativas y excepciones} & Si falla la carga se muestra un mensaje de error. En el móvil, la búsqueda por fotografía propone candidatos a partir del texto de un cartel; admite archivos de hasta 8 MiB. \\ \hline
+\textbf{Postcondición} & El mapa muestra el predio elegido o informa por qué no pudo cargarlo. No se modifican datos. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{CU02: Ver ficha y atributos}
+Permite visualizar la ficha y los atributos de un elemento.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth,height=0.28\textheight,keepaspectratio]{diagramas/01-casos-de-uso/cu02.png}
+\caption{Caso de uso CU02: Ver ficha y atributos}
+\label{fig:cu02}
+\end{figure}
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.73\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline
+\textbf{Actor} & Usuario. \\ \hline
+\textbf{Precondiciones} & El catálogo del predio está cargado. \\ \hline
+\textbf{Flujo principal} & 1. El usuario selecciona un elemento en el mapa o en los resultados. 2. El cliente abre la ficha con sus atributos, servicios y procedencia. \\ \hline
+\textbf{Alternativas y excepciones} & Los atributos que la fuente no informa no se inventan. Los registros sin verificación en campo se identifican como tales. \\ \hline
+\textbf{Postcondición} & La ficha queda visible. No se modifican datos. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{CU03: Identificar elementos apuntando}
+Permite orientar el teléfono para identificar elementos próximos.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth,height=0.28\textheight,keepaspectratio]{diagramas/01-casos-de-uso/cu03.png}
+\caption{Caso de uso CU03: Identificar elementos apuntando}
+\label{fig:cu03}
+\end{figure}
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.73\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline
+\textbf{Actor} & Usuario con la aplicación móvil. \\ \hline
+\textbf{Precondiciones} & Hay un predio activo, el teléfono ofrece GPS y brújula y el usuario concede el permiso de ubicación. \\ \hline
+\textbf{Flujo principal} & 1. El usuario abre «Apuntar». 2. La aplicación obtiene posición y rumbo. 3. Evalúa localmente los elementos en la dirección apuntada, hasta 150 m. 4. Muestra el candidato principal y las alternativas. 5. El usuario abre la información del candidato. \\ \hline
+\textbf{Alternativas y excepciones} & Ubicación apagada o permiso denegado: se informa y se ofrece recuperar. Sin brújula tras 5 s: se avisa. Fuera del alcance del predio no se evalúan candidatos. Con precisión insuficiente o varios candidatos cercanos no se presenta una identificación definitiva. \\ \hline
+\textbf{Postcondición} & El usuario ve un candidato, varios o la indicación de que no hay ninguno. La posición no se envía al servidor. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{CU04: Solicitar recorrido}
+Permite solicitar un recorrido sobre los senderos disponibles.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth,height=0.28\textheight,keepaspectratio]{diagramas/01-casos-de-uso/cu04.png}
+\caption{Caso de uso CU04: Solicitar recorrido}
+\label{fig:cu04}
+\end{figure}
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.73\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline
+\textbf{Actor} & Usuario con la aplicación móvil. \\ \hline
+\textbf{Precondiciones} & Hay senderos cargados y conexión con el servidor. \\ \hline
+\textbf{Flujo principal} & 1. El usuario elige el origen y el destino. 2. La aplicación solicita el cálculo. 3. El servidor ajusta ambos puntos a la red (25 m por defecto) y busca el camino mínimo. 4. La aplicación dibuja el recorrido y sus avisos. \\ \hline
+\textbf{Alternativas y excepciones} & Si un punto está lejos de la red o los tramos no se conectan, la respuesta indica el motivo y no traza una línea. Las vías internas vehiculares solo se usan si se habilitan. \\ \hline
+\textbf{Postcondición} & Se muestra el recorrido o la causa por la que no existe. Las coordenadas consultadas no se registran. \\ \hline
+\end{longtable}
+\endgroup
+
+\subsubsection*{CU05: Administrar y verificar el catálogo}
+Permite administrar y verificar los registros del catálogo.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth,height=0.28\textheight,keepaspectratio]{diagramas/01-casos-de-uso/cu05.png}
+\caption{Caso de uso CU05: Administrar y verificar el catálogo}
+\label{fig:cu05}
+\end{figure}
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.73\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline
+\textbf{Actor} & Administrador autorizado, con datos del equipo de relevamiento. \\ \hline
+\textbf{Precondiciones} & El usuario tiene una cuenta con permisos en Django Admin. \\ \hline
+\textbf{Flujo principal} & 1. El administrador inicia sesión. 2. Crea o edita un registro. 3. Para verificarlo registra evidencia. 4. El sistema valida fuente, geometría y zona. 5. Guarda el registro. \\ \hline
+\textbf{Alternativas y excepciones} & No se guardan geometrías inválidas ni alejadas más de 10 m de su zona, ni registros de una fuente bloqueada. Los registros importados de OpenStreetMap no se borran desde el Admin. La planilla de campo se importa primero en modo de simulación. \\ \hline
+\textbf{Postcondición} & El catálogo queda actualizado con su procedencia y estado de verificación. \\ \hline
+\end{longtable}
+\endgroup

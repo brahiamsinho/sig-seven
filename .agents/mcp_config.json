@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "enterprise-architect": {
+      "command": "D:\\Archivos Programas\\Enterprise Architec\\MCP_Server\\MCP3.exe",
+      "args": ["-enableEdit"]
+    }
+  }
+}

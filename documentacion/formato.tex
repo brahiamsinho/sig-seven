@@ -1,0 +1,39 @@
+% Formato de texto y títulos según el documento de referencia
+\usepackage[a4paper,left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\definecolor{azultitulo}{RGB}{68,114,196}
+\newlength{\sangria}
+\setlength{\sangria}{0.8cm}
+
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt plus 1pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\emergencystretch}{3em}
+\setlist{topsep=0pt,itemsep=2pt,parsep=0pt,leftmargin=1cm}
+\setlist[itemize,1]{label=\textbullet}
+
+\newcommand{\conpunto}[1]{#1.}
+\titleformat{\chapter}[hang]{\normalfont\fontsize{12}{15}\selectfont\bfseries}{\chaptertitlename\ \thechapter:}{0.35em}{\conpunto}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\fontsize{12}{15}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\chapter}{-\sangria}{0pt}{10pt}
+\titleformat{\section}[hang]{\normalfont\fontsize{11}{14}\selectfont\bfseries}{\thesection.}{0.4em}{\conpunto}
+\titleformat{name=\section,numberless}[block]{\normalfont\fontsize{11}{14}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titleformat{\subsection}[hang]{\normalfont\fontsize{11}{14}\selectfont\color{azultitulo}}{\thesubsection.}{0.6em}{\conpunto}
+\titlespacing*{\subsection}{\sangria}{10pt}{2pt}
+\titleformat{\subsubsection}[hang]{\normalfont\fontsize{11}{14}\selectfont\bfseries}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\subsubsection}{\sangria}{8pt}{2pt}
+
+% El texto de cada subtítulo queda con la misma sangría que su encabezado
+\AddToHook{cmd/chapter/before}{\par\global\leftskip=0pt\relax}
+\AddToHook{cmd/section/before}{\par\global\leftskip=0pt\relax}
+\NewCommandCopy{\subseccionbase}{\subsection}
+\RenewDocumentCommand{\subsection}{s o m}{%
+  \par\global\leftskip=0pt\relax
+  \IfBooleanTF{#1}{\subseccionbase*{#3}}{\IfNoValueTF{#2}{\subseccionbase{#3}}{\subseccionbase[#2]{#3}}}%
+  \global\leftskip=\sangria\relax}

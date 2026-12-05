@@ -1,0 +1,56 @@
+% Ilustraciones de funcionamiento: composición común mapa -> aplicación -> usuario.
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,shadows}
+
+\definecolor{sigazul}{RGB}{33,102,214}
+\definecolor{signaranja}{RGB}{245,160,40}
+\definecolor{sigsuelo}{RGB}{222,231,214}
+\definecolor{sigtecho}{RGB}{171,178,186}
+\definecolor{sigpiel}{RGB}{238,196,164}
+\definecolor{sigpelo}{RGB}{82,52,36}
+
+\newcommand{\pinsig}[1]{%
+  \fill[sigazul] (#1) -- ++(-0.17,0.3) arc[start angle=210, end angle=-30, radius=0.196] -- cycle;
+  \fill[white] ([yshift=0.4cm]#1) circle (0.07);}
+
+\newcommand{\mapabase}{%
+  \fill[sigsuelo, rounded corners=4pt] (0,0) rectangle (4,3.6);
+  \fill[white] (0,1.15) rectangle (4,1.42) (1.15,0) rectangle (1.42,3.6);
+  \fill[sigtecho] (0.2,2.55) rectangle (0.95,3.35) (0.2,1.65) rectangle (0.95,2.3)
+    (1.65,0.2) rectangle (2.45,0.9) (2.75,0.3) rectangle (3.75,0.85) (3.35,1.7) rectangle (3.8,3.3)
+    (0.2,0.25) rectangle (0.9,0.55);
+  \fill[signaranja!55, draw=signaranja, line width=1pt] (1.75,1.75) rectangle (3.1,2.75);}
+
+\newcommand{\minimapa}{%
+  \fill[sigsuelo] (5.15,1.55) rectangle (7.45,2.8);
+  \fill[white] (5.15,1.95) rectangle (7.45,2.07) (5.8,1.55) rectangle (5.92,2.8);
+  \fill[sigtecho] (5.25,2.2) rectangle (5.65,2.65) (6.95,2.2) rectangle (7.35,2.65);
+  \fill[signaranja!70] (6.15,2.2) rectangle (6.75,2.65);}
+
+% #1: detalle sobre el mapa; #2: contenido de la tarjeta; #3: texto del aviso
+\newcommand{\escena}[3]{%
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \mapabase
+  #1
+  \draw[-{Latex[length=3mm]}, sigazul, line width=2pt] (4.1,1.8) -- (4.8,1.8);
+  \fill[sigazul!25, rounded corners=6pt] (4.95,0.1) rectangle (7.65,0.45);
+  \node[draw=black!15, fill=white, rounded corners=6pt, drop shadow, minimum width=2.65cm, minimum height=3.05cm] at (6.3,1.85) {};
+  \node[text=sigazul] at (6.3,3.1) {\bfseries Apunta y Descubre};
+  #2
+  \draw[-{Latex[length=3mm]}, sigazul, line width=2pt] (7.8,1.8) -- (8.5,1.8);
+  % Usuario con su teléfono
+  \fill[sigpelo] (10.55,2.82) circle (0.5);
+  \fill[sigpelo, rounded corners=5pt] (10.05,2.05) rectangle (11.05,2.8);
+  \fill[sigpiel] (10.43,2.05) rectangle (10.67,2.45) (10.55,2.72) circle (0.36);
+  \fill[sigazul!70, rounded corners=9pt] (9.8,0.95) rectangle (11.3,2.2);
+  \draw[sigpiel, line width=5pt, line cap=round] (10.05,1.6) -- (9.25,1.5);
+  \fill[black!85, rounded corners=2pt] (8.85,1.35) rectangle (9.3,2.2);
+  \fill[sigazul!20] (8.9,1.43) rectangle (9.25,2.12);
+  \node[draw=black!15, fill=white, rounded corners=4pt, drop shadow, align=center, text width=2.6cm, minimum height=0.75cm] at (10.55,0.45) {#3};
+\end{tikzpicture}}
+
+% #1: nombre de la imagen en imagenes/escenas/; #2: ilustración de respaldo
+\newcommand{\escenario}[2]{%
+  \IfFileExists{imagenes/escenas/#1.png}
+    {\includegraphics[width=\linewidth,height=0.3\textheight,keepaspectratio]{escenas/#1.png}}
+    {#2}}

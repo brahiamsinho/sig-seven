@@ -3,12 +3,14 @@
 \usepackage{fontspec}
 \setmainfont{Arial}
 \usepackage{setspace}
-\onehalfspacing
 \usepackage[spanish,es-tabla]{babel}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{hyperref}
 \graphicspath{{imagenes/}}
+\input{diagramas/estilo}
+\input{ilustraciones/estilo}
+\input{formato}
 \hypersetup{hidelinks}
 
 % Reemplazar estos datos de ejemplo antes de presentar el informe.
@@ -38,11 +40,11 @@
   \hline
   \textbf{Estudiante} & \textbf{Registro} \\
   \hline
-  ARANIBAR PEREZ KEVIN ARIEL & 222049057 \\
+  Aranibar Perez Kevin Ariel & 222049057 \\
   \hline
   Melgar Gushi Diego & 222009004 \\
   \hline
-  ROJAS RIVERO ROMER & 222009721 \\
+  Rojas Rivero Romer & 222009721 \\
   \hline
   Veizaga Ramirez Deivy Brahian & 222010258 \\
   \hline
@@ -56,9 +58,9 @@
 % Presentación compacta del índice, siguiendo el informe de referencia.
 \begingroup
 \singlespacing
+\setlength{\parskip}{0pt}
 \renewcommand{\contentsname}{Contenido}
 \makeatletter
-\def\@makeschapterhead#1{\vspace*{0pt}{\normalfont\large #1\par\nobreak\vskip 12pt}}
 \def\l@chapter#1#2{%
   \begingroup
   \def\numberline##1{Capítulo ##1: }%
@@ -70,9 +72,9 @@
 \makeatother
 \endgroup
 \cleardoublepage
+\chapter*{Tabla de Figuras}
 \addcontentsline{toc}{chapter}{Tabla de Figuras}
-\renewcommand{\listfigurename}{Tabla de Figuras}
-\listoffigures
+\input{ilustraciones/escenarios}
 \input{capitulos/introduccion}
 \input{capitulos/problema}
 \input{capitulos/analisis}

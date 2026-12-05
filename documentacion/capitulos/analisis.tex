@@ -3,14 +3,7 @@
 \subsection{Identificación y Descripción de Actores}
 Estudiantes, docentes y visitantes consultan infraestructura y servicios desde los clientes disponibles. El administrador autorizado gestiona los registros mediante el panel administrativo. El equipo de relevamiento obtiene y verifica datos, fuentes y coordenadas.
 \subsection{Diagrama de Casos de Uso}
-\begin{itemize}
-\item CU01: consultar el mapa universitario y buscar infraestructura o servicios.
-\item CU02: visualizar la ficha y los atributos de un elemento.
-\item CU03: orientar el teléfono para identificar elementos próximos.
-\item CU04: solicitar un recorrido sobre los senderos disponibles.
-\item CU05: administrar y verificar los registros del catálogo.
-\end{itemize}
-\textbf{Pendiente:} incorporar los diagramas de casos de uso del proyecto.
+\input{diagramas/casos_uso}
 \section{Requerimientos Funcionales (RF)}
 \subsection{Requerimientos de seguridad y acceso}
 El acceso al panel administrativo debe estar restringido a usuarios autorizados; las credenciales no deben incorporarse al código de la aplicación móvil.
@@ -31,4 +24,20 @@ El acceso al panel administrativo debe estar restringido a usuarios autorizados;
 \item RF07: buscar infraestructura y consultar su ficha; en el móvil, admitir búsqueda por fotografía.
 \end{itemize}
 \section{Requerimientos No Funcionales (RNF)}
-Los datos deben verificarse y atribuirse según su fuente; las credenciales deben mantenerse fuera de la aplicación móvil y del repositorio. El sistema debe comunicar errores de ubicación o conexión. La precisión física del apuntado y la calidad de la red de senderos requieren pruebas de campo.
+\begingroup\footnotesize\setstretch{1}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.52\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{black!7}\textbf{ID} & \textbf{Requerimiento} & \textbf{Criterio de verificación} \\ \hline
+\endhead
+RNF01 & Seguridad: el catálogo público es de solo lectura. & Toda escritura por esa API responde 405; la curaduría exige sesión y permisos. \\ \hline
+RNF02 & Seguridad: sin credenciales en el repositorio ni en los clientes. & Los secretos se leen de variables de entorno. \\ \hline
+RNF03 & Seguridad: control de las fotografías recibidas. & Hasta 8 MiB y 16 megapíxeles; 8 solicitudes por minuto y 2 análisis simultáneos. Fuera de depuración exige HTTPS. \\ \hline
+RNF04 & Privacidad: tratamiento mínimo de ubicación y fotos. & El apuntado se calcula en el teléfono; la foto se procesa en memoria y las rutas no registran coordenadas. \\ \hline
+RNF05 & Consistencia geográfica. & Coordenadas WGS84 (SRID 4326), orden longitud, latitud; distancias en metros. \\ \hline
+RNF06 & Tolerancia a fallos de red. & Tiempo máximo de espera de 10 s en el móvil y 15 s en la Web, con mensaje de error. \\ \hline
+RNF07 & Volumen de respuesta controlado. & Paginación de 200 registros por defecto y 1000 como máximo. \\ \hline
+RNF08 & Procedencia y licencias. & Cada registro geográfico indica fuente y estado; OpenStreetMap se muestra con atribución. \\ \hline
+RNF09 & Compatibilidad. & Móvil Android con GPS y brújula; visor web en navegador con WebGL 2. \\ \hline
+\end{longtable}
+\endgroup
+
+No se definieron metas de tiempo de respuesta ni de carga, y la precisión física del apuntado requiere pruebas de campo.

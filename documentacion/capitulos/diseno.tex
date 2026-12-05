@@ -2,15 +2,22 @@
 \section{Diseño de arquitectura}
 La aplicación Flutter y el visor web consultan una API Django compartida, que accede a PostgreSQL con PostGIS. La aplicación móvil utiliza los sensores del dispositivo para el apuntado. El catálogo universitario es independiente del catálogo patrimonial y registra la procedencia de sus datos.
 
-\textbf{Pendiente:} incorporar un diagrama de arquitectura específico del proyecto.
+La figura~\ref{fig:arquitectura} muestra los componentes y sus relaciones.
+\input{diagramas/arquitectura}
 \section{Diseño de datos}
 \subsection{Base de datos}
-La aplicación \texttt{infraestructura} representa sedes, zonas, categorías, elementos espaciales, unidades, servicios y senderos. El catálogo patrimonial \texttt{poi} se conserva por separado como capacidad complementaria.
+La aplicación \texttt{infraestructura} representa sedes, zonas, categorías, elementos espaciales, unidades, servicios y senderos. El catálogo patrimonial \texttt{poi} se conserva por separado como capacidad complementaria. Las figuras~\ref{fig:datos-infraestructura} y~\ref{fig:datos-poi} presentan las tablas del dominio.
+\input{diagramas/datos_infraestructura}
+\input{diagramas/datos_poi}
 \subsection{Mapeo}
 Las zonas representan predios seleccionables; las sedes los agrupan. Los elementos pueden representar puntos o superficies; los senderos se representan mediante líneas. Los registros geográficos conservan información de origen, atribución y estado de verificación cuando corresponde.
+\input{datos/mapeo}
 \subsection{Diseño físico}
-Las geometrías utilizan WGS84, SRID 4326 y orden longitud, latitud. Las superficies y longitudes se expresan en metros cuadrados y metros. \textbf{Pendiente:} elaborar el diagrama de base de datos y verificar las relaciones y tipos físicos a partir de las migraciones.
+Las geometrías utilizan WGS84, SRID 4326 y orden longitud, latitud. Las superficies y longitudes se expresan en metros cuadrados y metros.
+\input{datos/diseno_fisico}
 \section{Diseño físico (diagrama de despliegue)}
-En desarrollo, Docker Compose separa el servidor y la base de datos en servicios. El visor web y la aplicación móvil acceden al servidor según la configuración de cada entorno. \textbf{Pendiente:} diagrama de despliegue.
+En desarrollo, Docker Compose separa el servidor y la base de datos en servicios. El visor web y la aplicación móvil acceden al servidor según la configuración de cada entorno. La figura~\ref{fig:despliegue} representa este entorno.
+\input{diagramas/despliegue}
 \section{Diseño de casos de usos (Diagrama de secuencia)}
-El flujo de consulta comprende seleccionar un predio, solicitar el catálogo, mostrar los elementos y abrir una ficha. En el apuntado móvil se utilizan la ubicación y orientación del dispositivo para seleccionar candidatos. \textbf{Pendiente:} elaborar diagramas de secuencia y añadirlos como figuras.
+El flujo de consulta comprende seleccionar un predio, solicitar el catálogo, mostrar los elementos y abrir una ficha. En el apuntado móvil se utilizan la ubicación y orientación del dispositivo para seleccionar candidatos. Las figuras~\ref{fig:sec-consulta} a~\ref{fig:sec-admin} detallan los flujos principales.
+\input{diagramas/secuencias}

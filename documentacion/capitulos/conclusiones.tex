@@ -1,6 +1,11 @@
 \chapter*{Conclusiones}
 \addcontentsline{toc}{chapter}{Conclusiones}
-
-El proyecto integra un catálogo geográfico universitario con clientes móvil y web que comparten servicios de consulta. La información de procedencia permite distinguir los datos importados de los registros que hayan sido verificados.
-
-La precisión del apuntado en un dispositivo físico, la cobertura del catálogo y la aptitud de los senderos para navegación requieren validación. Las conclusiones definitivas deben actualizarse con resultados documentados de esas pruebas.
+En relación con los objetivos específicos:
+\begin{itemize}
+\item \textbf{Información geográfica:} se definió un catálogo de predios, infraestructura, servicios y senderos que registra fuente y estado de verificación. El inventario inicial proviene principalmente de OpenStreetMap y falta verificarlo en campo.
+\item \textbf{Base espacial y API:} los datos se modelan en PostgreSQL con PostGIS y se exponen mediante una API compartida por ambos clientes.
+\item \textbf{Visualización y búsqueda:} el visor web y la aplicación móvil implementan capas, búsqueda y fichas; el móvil agrega la búsqueda por el texto de una fotografía, cuyas pruebas con el motor real deben repetirse.
+\item \textbf{Apuntado y rutas:} ambas funciones están implementadas en el móvil. Su precisión en un teléfono físico y la aptitud de los senderos todavía no están demostradas.
+\item \textbf{Evaluación:} se ejecutaron las pruebas automatizadas, con los resultados del capítulo de implementación. Las validaciones físicas y de campo siguen pendientes.
+\end{itemize}
+En consecuencia, el objetivo general se cumple en cuanto a la construcción de los clientes y de los servicios compartidos; la utilidad para orientarse en el campus queda sujeta a la verificación en campo.
