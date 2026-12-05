@@ -25,6 +25,7 @@ SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', '0') == '1'
+UAGRM_VISUAL_ENABLED = os.environ.get('UAGRM_VISUAL_ENABLED', '0') == '1'
 
 ALLOWED_HOSTS = ['*'] if DEBUG else []
 
@@ -40,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.gis',
     'rest_framework',
+    'rest_framework.authtoken',
     'rest_framework_gis',
     'corsheaders',
     'poi',
