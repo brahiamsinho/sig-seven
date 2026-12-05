@@ -51,6 +51,8 @@ class ApiClient {
     String path,
     http.MultipartFile file, {
     Future<void>? abortTrigger,
+    Map<String, String> headers = const {},
+    Duration timeout = _timeout,
   }) async {
     final stop = Completer<void>();
     final request = http.AbortableMultipartRequest(
@@ -58,20 +60,25 @@ class ApiClient {
       _resolve(path, null),
       abortTrigger: Future.any([stop.future, ?abortTrigger]),
     )..files.add(file);
+    request.headers.addAll(headers);
     request.followRedirects = false;
     try {
       return await _send(
         () async => http.Response.fromStream(await _client.send(request)),
+        timeout: timeout,
       );
     } finally {
       stop.complete();
     }
   }
 
-  Future<dynamic> _send(Future<http.Response> Function() request) async {
+  Future<dynamic> _send(
+    Future<http.Response> Function() request, {
+    Duration timeout = _timeout,
+  }) async {
     final http.Response response;
     try {
-      response = await request().timeout(_timeout);
+      response = await request().timeout(timeout);
     } on Exception {
       throw const ApiException(
         'No se pudo conectar con el servidor. Revisa la conexión.',

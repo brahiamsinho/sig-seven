@@ -44,6 +44,94 @@ Map<String, dynamic> _response(String status, {bool located = true}) => {
 };
 
 void main() {
+  test('el análisis visual envía consentimiento explícito', () async {
+    final api = PhotoApi(
+      ApiClient(
+        baseUrl: 'https://test',
+        client: MockClient((request) async {
+          expect(request.url.path, '/api/infraestructura/reconocer-modulo/');
+          expect(request.headers['x-photo-external-consent'], 'yes');
+          return http.Response.bytes(
+            utf8.encode(jsonEncode(_response('INSUFFICIENT'))),
+            200,
+          );
+        }),
+      ),
+    );
+    final result = await api.analyzeVisual(_image, Completer<void>().future);
+    expect(result.status, PhotoStatus.insufficient);
+  });
+
+  test('el análisis visual usa el token recibido al iniciar sesión', () async {
+    final api = PhotoApi(
+      ApiClient(
+        baseUrl: 'https://test',
+        client: MockClient((request) async {
+          if (request.url.path.endsWith('/login/')) {
+            return http.Response('{"token":"test-token"}', 200);
+          }
+          expect(request.headers['authorization'], 'Token test-token');
+          return http.Response.bytes(
+            utf8.encode(jsonEncode(_response('INSUFFICIENT'))),
+            200,
+          );
+        }),
+      ),
+    );
+    await api.login('user', 'password');
+    await api.analyzeVisual(_image, Completer<void>().future);
+  });
+
+  testWidgets(
+    'el análisis visual no envía fotos si se cancela el consentimiento',
+    (tester) async {
+      var requests = 0;
+      final api = PhotoApi(
+        ApiClient(
+          baseUrl: 'https://test',
+          client: MockClient((request) async {
+            requests++;
+            return http.Response.bytes(
+              utf8.encode(jsonEncode(_response('INSUFFICIENT'))),
+              200,
+            );
+          }),
+        ),
+      );
+      final controller = PhotoSearchController(
+        pickPhoto: () async => _image,
+        analyzePhoto: api.analyze,
+      );
+      addTearDown(controller.dispose);
+      await controller.select();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PhotoSearchScreen(controller: controller, api: api),
+        ),
+      );
+      await tester.ensureVisible(
+        find.text('Identificar módulo (experimental)'),
+      );
+      await tester.tap(find.text('Identificar módulo (experimental)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Enviar fotografía para análisis'), findsOneWidget);
+      expect(
+        find.textContaining(
+          'Tu fotografía se enviará para su análisis. ¿Deseas continuar?',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('El análisis lo realiza un tercero.'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('OpenAI'), findsNothing);
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(requests, 0);
+    },
+  );
+
   test('no duplica solicitudes antes de completar el análisis', () async {
     final response = Completer<PhotoResult>();
     var requests = 0;

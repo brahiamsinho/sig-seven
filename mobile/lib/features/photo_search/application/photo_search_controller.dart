@@ -50,7 +50,9 @@ class PhotoSearchController extends ChangeNotifier {
     }
   }
 
-  Future<void> analyze() async {
+  Future<void> analyze({
+    Future<PhotoResult> Function(Uint8List, Future<void>)? using,
+  }) async {
     final selected = photo;
     if (_disposed || selected == null || analyzing || picking) return;
     final version = ++_generation;
@@ -61,7 +63,7 @@ class PhotoSearchController extends ChangeNotifier {
     analyzing = true;
     notifyListeners();
     try {
-      final next = await analyzePhoto(selected, abort.future);
+      final next = await (using ?? analyzePhoto)(selected, abort.future);
       if (!_disposed && version == _generation) result = next;
     } catch (failure) {
       if (_disposed || version != _generation) return;

@@ -19,6 +19,13 @@ class GalleryPhotoSource {
     ),
   );
 
+  Future<Uint8List?> capture() async => _read(
+    await _picker.pickImage(
+      source: ImageSource.camera,
+      requestFullMetadata: false,
+    ),
+  );
+
   Future<Uint8List?> recover() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return null;
     final data = await _picker.retrieveLostData();
