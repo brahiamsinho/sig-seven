@@ -1,0 +1,32 @@
+\chapter{Análisis}
+\section{Análisis de Actores y Alcance}
+\subsection{Identificación y Descripción de Actores}
+El visitante consulta los puntos desde la aplicación. El administrador del equipo gestiona los registros mediante el panel administrativo. El equipo de relevamiento obtiene y verifica datos y coordenadas.
+\subsection{Diagrama de Casos de Uso}
+\begin{itemize}
+\item CU01: consultar puntos cercanos desde la ubicación actual.
+\item CU02: visualizar el mapa y orientar el dispositivo hacia un lugar.
+\item CU03: consultar la ficha descriptiva del punto seleccionado.
+\item CU04: administrar los puntos patrimoniales y sus atributos.
+\end{itemize}
+\textbf{Pendiente:} incorporar los diagramas de casos de uso elaborados para este proyecto.
+\section{Requerimientos Funcionales (RF)}
+\subsection{Requerimientos de seguridad y acceso}
+El acceso al panel administrativo debe estar restringido a usuarios autorizados; las credenciales no deben incorporarse al código de la aplicación móvil.
+\subsection{Requerimientos de monitoreo SIG}
+\begin{itemize}
+\item RF01: obtener la posición y la orientación disponibles en el teléfono.
+\item RF02: consultar puntos dentro de un radio y visualizar los resultados.
+\item RF03: seleccionar localmente un punto según su diferencia angular.
+\end{itemize}
+\subsection{Requerimientos de gestión de datos y parámetros}
+\begin{itemize}
+\item RF05: permitir administrar los registros mediante el panel administrativo.
+\item RF06: generar una guía textual con información de la ficha; funcionalidad prevista, pendiente de implementación.
+\end{itemize}
+\subsection{Requerimientos de visualización}
+\begin{itemize}
+\item RF04: mostrar nombre, categoría y atributos disponibles del punto.
+\end{itemize}
+\section{Requerimientos No Funcionales (RNF)}
+Los datos históricos deben verificarse; las credenciales deben mantenerse fuera de la aplicación móvil y del repositorio. El sistema debe indicar errores de ubicación o conexión. La precisión del reconocimiento y su desempeño real quedan sujetos a pruebas de campo.

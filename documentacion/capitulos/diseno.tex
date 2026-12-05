@@ -1,0 +1,32 @@
+\chapter{Diseño}
+\section{Diseño de arquitectura}
+La aplicación Flutter consulta una API Django, que accede a PostgreSQL con PostGIS. La aplicación recibe puntos cercanos y calcula localmente la selección angular. Los mosaicos de OpenStreetMap constituyen una capa visual independiente del conjunto de datos propio.
+\textbf{Pendiente:} incorporar un diagrama de arquitectura específico del proyecto.
+\section{Diseño de datos}
+\subsection{Base de datos}
+La entidad principal es \texttt{Poi}; almacena un punto espacial y sus atributos. No se incorpora una entidad para datos de otros equipos.
+\subsection{Mapeo}
+\texttt{Poi} contiene \texttt{id}, \texttt{name}, \texttt{category}, \texttt{year}, \texttt{description}, \texttt{image}, \texttt{location}, \texttt{ai\_story} y \texttt{verified}.
+\subsection{Diseño físico}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Campos principales del modelo Poi}
+\begin{tabular}{llp{5cm}}
+\toprule Campo & Tipo lógico & Descripción \\
+\midrule
+id & Identificador & Clave primaria del registro \\
+name, category & Texto & Nombre y categoría \\
+year & Entero opcional & Año, sujeto a verificación \\
+description & Texto & Descripción del lugar \\
+image & Imagen opcional & Referencia a la fotografía \\
+location & Punto, SRID 4326 & Longitud y latitud \\
+ai\_story & Texto & Reserva para la guía generada \\
+verified & Booleano & Indicador de verificación \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Diseño físico (diagrama de despliegue)}
+En desarrollo, Docker Compose separa el servidor y la base de datos en servicios. La aplicación móvil se ejecuta por separado y debe acceder al servidor por la red configurada. \textbf{Pendiente:} diagrama de despliegue.
+\section{Diseño de casos de usos (Diagrama de secuencia)}
+La secuencia principal comprende obtener posición, solicitar puntos cercanos, recibir resultados, actualizar la orientación y calcular el punto seleccionado. \textbf{Pendiente:} elaborar diagramas de secuencia y añadirlos como figuras.
