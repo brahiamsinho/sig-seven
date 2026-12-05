@@ -167,3 +167,7 @@ Las coordenadas de `load_seed` e `import_catalog` son **provisorias** (`ESTADO_U
 - PostGIS usa orden **longitud, latitud**.
 - La `GEMINI_API_KEY` vive solo en el backend (`.env`), nunca en el repo ni en Flutter.
 - Estructura de carpetas y reglas de dependencia: [`docs/ARCHITECTURE_STANDARD.md`](docs/ARCHITECTURE_STANDARD.md) (backend por responsabilidad dentro de `poi/`; mobile por features en `mobile/lib/features/`).
+
+## Datos geográficos de OpenStreetMap
+
+`predios_osm.geojson`, `senderos_osm.geojson` y `superficies_zonas.csv` (en la raíz) derivan de OpenStreetMap: © colaboradores de OpenStreetMap, licencia [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Son datos preliminares, sin verificar en campo. Para importarlos, cópialos a `backend/var/gis_uagrm/`.
