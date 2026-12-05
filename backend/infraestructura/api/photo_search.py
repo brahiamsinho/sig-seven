@@ -34,7 +34,9 @@ class PhotoThrottle(SimpleRateThrottle):
     scope = 'photo_search'
 
     def get_cache_key(self, request, view):
-        return self.cache_format % {'scope': self.scope, 'ident': request.META.get('REMOTE_ADDR', 'unknown')}
+        # La cabecera reenviada solo es confiable cuando la reescribe el proxy propio
+        ident = self.get_ident(request) if settings.BEHIND_PROXY else request.META.get('REMOTE_ADDR', 'unknown')
+        return self.cache_format % {'scope': self.scope, 'ident': ident}
 
 
 class InMemoryPhotoUpload(MemoryFileUploadHandler):

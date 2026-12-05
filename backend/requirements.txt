@@ -5,3 +5,4 @@ psycopg2>=2.9
 Pillow>=10.0
 django-cors-headers>=4.4
 google-genai>=1.0
+gunicorn>=23.0

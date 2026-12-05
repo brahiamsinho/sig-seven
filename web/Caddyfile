@@ -1,0 +1,32 @@
+{
+	# Los clientes no envían SNI cuando entran por IP
+	default_sni {$PUBLIC_HOST}
+}
+
+{$PUBLIC_HOST} {
+	# Let's Encrypt solo certifica direcciones IP con su perfil de corta duración
+	tls {
+		issuer acme https://acme-v02.api.letsencrypt.org/directory {
+			profile shortlived
+		}
+	}
+
+	# El panel de administración no se publica
+	handle /api/* {
+		request_body {
+			max_size 12MB
+		}
+		reverse_proxy web:8000
+	}
+
+	handle_path /media/* {
+		root * /srv/media
+		file_server
+	}
+
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+}

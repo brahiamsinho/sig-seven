@@ -1,0 +1,5 @@
+# Datos locales: se montan como volumen, no van dentro de la imagen
+var
+media
+**/__pycache__
+**/*.pyc
