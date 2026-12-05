@@ -1,0 +1,38 @@
+\chapter{Definición del problema}
+\section{Antecedentes}
+Los sistemas de información geográfica permiten relacionar ubicaciones con atributos descriptivos. En este proyecto se plantea aplicar esa relación a lugares patrimoniales mediante dispositivos móviles. Los antecedentes históricos concretos de cada lugar deben incorporarse con fuentes verificadas.
+\section{Descripción del problema}
+Al recorrer la ciudad, una persona necesita identificar el lugar que tiene enfrente y acceder a información sobre él. El requisito académico plantea mostrar esa información apuntando el celular, en lugar de depender exclusivamente de una búsqueda manual en un listado.
+\section{Situación problemática}
+El proyecto debe vincular una posición y una dirección con puntos geográficos cercanos. La precisión del GPS, las perturbaciones de la brújula y la proximidad entre lugares pueden dificultar esa identificación; su efecto debe evaluarse en campo.
+\section{Situación deseada}
+Se busca una aplicación que muestre el mapa, consulte lugares cercanos y presente la ficha del punto hacia el que se orienta el teléfono. Las coordenadas y los atributos deberán ser relevados y verificados por el equipo.
+\section{Objetivos del proyecto}
+\subsection{Objetivo general}
+Desarrollar una aplicación móvil basada en información geográfica que muestre los atributos de un lugar patrimonial al apuntar hacia él en Santa Cruz de la Sierra.
+\subsection{Objetivos específicos}
+\begin{itemize}
+\item Relevar y verificar un conjunto propio de puntos patrimoniales y sus atributos.
+\item Almacenar los puntos y sus datos descriptivos en una base espacial.
+\item Consultar puntos próximos y visualizar sus ubicaciones en un mapa.
+\item Comparar la orientación del teléfono con el rumbo hacia cada punto y mostrar la ficha correspondiente.
+\item Evaluar el comportamiento mediante pruebas automatizadas y en campo.
+\end{itemize}
+\section{Recursos a usar}
+\subsection{Software}
+Flutter para la aplicación; Django, Django REST Framework y GeoDjango para el servidor; PostgreSQL y PostGIS para datos espaciales; Docker Compose para el entorno; y Tectonic para este informe. OpenStreetMap proporciona el mapa base.
+\subsection{Hardware}
+Equipo de desarrollo, conexión de red y dispositivo móvil con GPS y brújula. Las especificaciones concretas deben ser completadas por el equipo.
+\subsection{Humanos}
+Integrantes del equipo para relevamiento, desarrollo y pruebas; docente para orientación académica. Los nombres y responsabilidades están pendientes de confirmación.
+\subsection{Económicos}
+Considerar conectividad, energía, desplazamiento para relevamiento y posibles costos de servicios. Los importes no se han estimado.
+\section{Metodología de desarrollo}
+\subsection{Fase 1: Recopilación y preparación de datos}
+Identificar lugares, registrar coordenadas y fuentes, y verificar los atributos históricos antes de su incorporación.
+\subsection{Fase 2: Diseño de la base de datos}
+Definir los atributos descriptivos y la geometría de cada punto utilizando SRID 4326 y orden longitud, latitud.
+\subsection{Fase 3: Desarrollo del sistema}
+Construir la API, la interfaz móvil y su integración con los sensores y el mapa.
+\subsection{Fase 4: Análisis espacial y validación}
+Evaluar la distancia, el rumbo y la selección angular; registrar resultados de pruebas reales antes de formular conclusiones definitivas.

@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\graphicspath{{imagenes/}}
+\hypersetup{hidelinks}
+
+% Reemplazar estos datos de ejemplo antes de presentar el informe.
+% Institución y facultad tomadas del documento de referencia: confirmar.
+\newcommand{\institucion}{UNIVERSIDAD AUTÓNOMA GABRIEL RENÉ MORENO}
+\newcommand{\facultad}{FACULTAD DE INGENIERÍA EN CIENCIAS DE LA COMPUTACIÓN Y TELECOMUNICACIONES}
+\newcommand{\titulo}{Apunta y Descubre: patrimonio de Santa Cruz de la Sierra}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  {\large\bfseries \institucion\par}
+  \vspace{0.5cm}
+  {\large\bfseries \facultad\par}
+  \vfill
+  % Agregar el archivo del escudo cuando el equipo lo proporcione.
+  \IfFileExists{imagenes/escudo-transparente.png}{\includegraphics[height=5cm]{escudo-transparente.png}}{\fbox{\parbox[c][3.5cm][c]{4cm}{\centering Escudo institucional\par [por agregar]}}}
+  \vfill
+  {\Large\bfseries «\MakeUppercase{\titulo}»\par}
+  \vspace{0.7cm}
+  \begin{flushleft}
+  \textbf{Docente:} Ing. Franklin Calderón Flores.\par
+  \vspace{0.3cm}
+  \textbf{Integrantes:}\par
+  \vspace{0.2cm}
+  \begin{tabular}{|p{0.60\textwidth}|p{0.24\textwidth}|}
+  \hline
+  \textbf{Estudiante} & \textbf{Registro} \\
+  \hline
+  [Nombre por completar] & [Registro] \\
+  \hline
+  \end{tabular}
+  \end{flushleft}
+  \vfill
+  {\textbf{Materia:} INF442 -- Sistemas de Información Geográfica.\par}
+  {Santa Cruz, diciembre -- 2026\par}
+\end{titlepage}
+
+% Presentación compacta del índice, siguiendo el informe de referencia.
+\begingroup
+\singlespacing
+\renewcommand{\contentsname}{Contenido}
+\makeatletter
+\def\@makeschapterhead#1{\vspace*{0pt}{\normalfont\large #1\par\nobreak\vskip 12pt}}
+\def\l@chapter#1#2{%
+  \begingroup
+  \def\numberline##1{Capítulo ##1: }%
+  \@dottedtocline{0}{0em}{0em}{#1}{#2}%
+  \endgroup}
+\def\l@section{\@dottedtocline{1}{1em}{3em}}
+\def\l@subsection{\@dottedtocline{2}{2em}{4em}}
+\tableofcontents
+\makeatother
+\endgroup
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Tabla de Figuras}
+\renewcommand{\listfigurename}{Tabla de Figuras}
+\listoffigures
+\input{capitulos/introduccion}
+\input{capitulos/problema}
+\input{capitulos/analisis}
+\input{capitulos/diseno}
+\input{capitulos/implementacion}
+\input{capitulos/conclusiones}
+\input{capitulos/recomendaciones}
+
+% Al agregar citas reales, reemplazar este aviso por los dos comandos comentados.
+\chapter*{Bibliografía}
+\addcontentsline{toc}{chapter}{Bibliografía}
+Fuentes verificadas y referencias: pendientes de incorporación.
+% \bibliographystyle{plain}
+% \bibliography{bibliografia}
+\input{capitulos/anexos}
+\end{document}
