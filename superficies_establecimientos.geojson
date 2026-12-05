@@ -1,0 +1,541 @@
+{
+  "type": "FeatureCollection",
+  "name": "superficies_establecimientos",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-001",
+        "criterio": "estimado según conocimiento del lugar (no visible en la imagen)",
+        "confianza": "media",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Pequeño puesto de comida"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1927827,
+                -17.7738807
+              ],
+              [
+                -63.1928084,
+                -17.7739297
+              ],
+              [
+                -63.1927797,
+                -17.7739417
+              ],
+              [
+                -63.1927503,
+                -17.7738974
+              ],
+              [
+                -63.1927827,
+                -17.7738807
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-002",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Local grande de pollos"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1928844,
+                -17.7741505
+              ],
+              [
+                -63.1931546,
+                -17.7741012
+              ],
+              [
+                -63.1931652,
+                -17.7741526
+              ],
+              [
+                -63.1929201,
+                -17.7742127
+              ],
+              [
+                -63.1928844,
+                -17.7741505
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-003",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Local de hamburguesas"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1928215,
+                -17.7742696
+              ],
+              [
+                -63.192869,
+                -17.774355
+              ],
+              [
+                -63.1927693,
+                -17.7744167
+              ],
+              [
+                -63.1927074,
+                -17.7743127
+              ],
+              [
+                -63.1928215,
+                -17.7742696
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-004",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Local mediano"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1930279,
+                -17.7746992
+              ],
+              [
+                -63.1930467,
+                -17.7747536
+              ],
+              [
+                -63.1929581,
+                -17.7747896
+              ],
+              [
+                -63.1929325,
+                -17.7747268
+              ],
+              [
+                -63.1930279,
+                -17.7746992
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-005",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Local mediano"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1930742,
+                -17.7748289
+              ],
+              [
+                -63.1929825,
+                -17.7748583
+              ],
+              [
+                -63.19296,
+                -17.7748099
+              ],
+              [
+                -63.1930561,
+                -17.7747733
+              ],
+              [
+                -63.1930742,
+                -17.7748289
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-006",
+        "criterio": "estimado según conocimiento del lugar (no visible en la imagen)",
+        "confianza": "media",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Tapado por los árboles"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1944706,
+                -17.7760777
+              ],
+              [
+                -63.194487,
+                -17.7762666
+              ],
+              [
+                -63.1943722,
+                -17.7762763
+              ],
+              [
+                -63.1943545,
+                -17.7760802
+              ],
+              [
+                -63.1944706,
+                -17.7760777
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-007",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Comedor"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1988044,
+                -17.7753822
+              ],
+              [
+                -63.1988311,
+                -17.7758234
+              ],
+              [
+                -63.1984942,
+                -17.7758381
+              ],
+              [
+                -63.1984637,
+                -17.7754065
+              ],
+              [
+                -63.1988044,
+                -17.7753822
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-008",
+        "criterio": "estimado según conocimiento del lugar (no visible en la imagen)",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Cafetería"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1959286,
+                -17.7762532
+              ],
+              [
+                -63.1958674,
+                -17.7762557
+              ],
+              [
+                -63.1958686,
+                -17.7761815
+              ],
+              [
+                -63.1959247,
+                -17.7761815
+              ],
+              [
+                -63.1959286,
+                -17.7762532
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-009",
+        "criterio": "estimado según conocimiento del lugar (no visible en la imagen)",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Ubicado en un centro interno"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1966866,
+                -17.776659
+              ],
+              [
+                -63.1966867,
+                -17.7767092
+              ],
+              [
+                -63.1966417,
+                -17.7767165
+              ],
+              [
+                -63.1966367,
+                -17.7766603
+              ],
+              [
+                -63.1966866,
+                -17.776659
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-010",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Techo visible en la imagen"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1918678,
+                -17.769665
+              ],
+              [
+                -63.1917504,
+                -17.769585
+              ],
+              [
+                -63.1918389,
+                -17.7695012
+              ],
+              [
+                -63.1919575,
+                -17.769586
+              ],
+              [
+                -63.1918678,
+                -17.769665
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "MOD-011",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Techo visible en la imagen"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1919952,
+                -17.769757
+              ],
+              [
+                -63.1920999,
+                -17.7696684
+              ],
+              [
+                -63.1922336,
+                -17.7697807
+              ],
+              [
+                -63.1921662,
+                -17.7698417
+              ],
+              [
+                -63.1921125,
+                -17.7698011
+              ],
+              [
+                -63.1920714,
+                -17.7698358
+              ],
+              [
+                -63.1919952,
+                -17.769757
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "VAL-001",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": "Comedor"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1484126,
+                -17.6988142
+              ],
+              [
+                -63.148394,
+                -17.6990187
+              ],
+              [
+                -63.1482718,
+                -17.6990068
+              ],
+              [
+                -63.1482618,
+                -17.698953
+              ],
+              [
+                -63.1481694,
+                -17.6989531
+              ],
+              [
+                -63.1481781,
+                -17.6988395
+              ],
+              [
+                -63.1482729,
+                -17.6988406
+              ],
+              [
+                -63.1482853,
+                -17.6988083
+              ],
+              [
+                -63.1484126,
+                -17.6988142
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "codigo": "VAL-002",
+        "criterio": "contorno de techo visible",
+        "confianza": "alta",
+        "fuente_imagen": "Esri World Imagery",
+        "observaciones": null
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1478499,
+                -17.6979722
+              ],
+              [
+                -63.1478537,
+                -17.698008
+              ],
+              [
+                -63.14783,
+                -17.698032
+              ],
+              [
+                -63.1477825,
+                -17.6979878
+              ],
+              [
+                -63.1478249,
+                -17.6979459
+              ],
+              [
+                -63.1478499,
+                -17.6979722
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
