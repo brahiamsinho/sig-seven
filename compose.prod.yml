@@ -1,0 +1,60 @@
+# Despliegue en servidor: docker compose -f compose.prod.yml up -d --build
+name: sigseven-prod
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: ./backend
+    restart: unless-stopped
+    # Un solo proceso: el límite de análisis y el modelo cargado viven en memoria
+    command: >-
+      sh -c "python manage.py migrate --noinput &&
+      exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 1 --threads 4 --timeout 120"
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: ${PUBLIC_HOST:-3.146.213.83}
+      DJANGO_BEHIND_PROXY: "1"
+    volumes:
+      # Modelo, referencias y archivos SIG: se copian al servidor, no están en Git
+      - ./backend/var:/app/var
+    depends_on:
+      db:
+        condition: service_healthy
+
+  proxy:
+    build:
+      context: ./web
+      dockerfile: Dockerfile.prod
+    restart: unless-stopped
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:-3.146.213.83}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./backend/media:/srv/media:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

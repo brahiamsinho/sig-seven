@@ -27,7 +27,14 @@ SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 DEBUG = os.environ.get('DJANGO_DEBUG', '0') == '1'
 UAGRM_VISUAL_ENABLED = os.environ.get('UAGRM_VISUAL_ENABLED', '0') == '1'
 
-ALLOWED_HOSTS = ['*'] if DEBUG else []
+ALLOWED_HOSTS = ['*'] if DEBUG else [
+    host.strip() for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if host.strip()
+]
+
+# Solo detrás del proxy propio, que reescribe esta cabecera; sin proxy sería falsificable
+BEHIND_PROXY = os.environ.get('DJANGO_BEHIND_PROXY') == '1'
+if BEHIND_PROXY:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # Application definition
